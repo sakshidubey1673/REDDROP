@@ -1,0 +1,105 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - REDDROP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">🩸 REDDROP</div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('my_profile') }}">My Profile</a>
+
+            <form action="{{ url_for('logout') }}" method="POST" class="nav-form">
+                <button type="submit" class="nav-button">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <!-- DASHBOARD WELCOME -->
+    <section class="dashboard-hero">
+        <p class="section-tag">USER DASHBOARD</p>
+
+        <h1>Welcome, {{ session['user_name'] }}!</h1>
+
+        <p>
+            Together, we can make a difference.
+            Choose what you want to do today.
+        </p>
+    </section>
+
+    <!-- DASHBOARD CARDS -->
+    <section class="dashboard-section">
+
+        <h2>What Would You Like To Do?</h2>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <div class="service-icon">🩸</div>
+
+                <h3>Become a Donor</h3>
+
+                <p>
+                    Register yourself as a blood donor
+                    and become someone's lifesaver.
+                </p>
+
+                <a href="{{ url_for('register_donor') }}">
+                    Register Now →
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+
+                <h3>Find a Donor</h3>
+
+                <p>
+                    Search for blood donors by
+                    blood group and city.
+                </p>
+
+                <a href="{{ url_for('donors') }}">
+                    Find Donors →
+                </a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">👤</div>
+
+                <h3>My Profile</h3>
+
+                <p>
+                    View your personal account
+                    information.
+                </p>
+
+                <a href="{{ url_for('my_profile') }}">
+                    View Profile →
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>🩸 REDDROP</h2>
+        <p>Donate Blood. Save Lives.</p>
+        <p>© 2026 REDDROP | Blood Donation Management System</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REDDROP - Blood Donation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">🩸 REDDROP</div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('my_profile') }}">My Profile</a>
+                <form action="{{ url_for('logout') }}" method="POST" class="nav-form">
+                    <button type="submit" class="nav-button">Logout</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('signup') }}" class="signup-btn">Sign Up</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tagline">BE A HERO. DONATE BLOOD.</p>
+            <h1>Donate Blood,<br><span>Save Lives</span></h1>
+
+            <p>
+                Your one donation can give someone
+                another chance at life.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{{ url_for('register_donor') }}" class="primary-btn">
+                    Become a Donor
+                </a>
+
+                <a href="{{ url_for('donors') }}" class="secondary-btn">
+                    Find Donors
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section">
+        <p class="section-tag">WHO WE ARE</p>
+        <h2>Welcome to <span>REDDROP</span></h2>
+
+        <p>
+            REDDROP is a Blood Donation Management System that connects
+            blood donors with people in need. Our aim is to make finding
+            blood donors easier, faster and more convenient.
+        </p>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services-section">
+        <p class="section-tag">WHAT WE OFFER</p>
+        <h2>Our Services</h2>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <div class="service-icon">🩸</div>
+                <h3>Become a Donor</h3>
+                <p>
+                    Register yourself as a blood donor
+                    and help someone in need.
+                </p>
+                <a href="{{ url_for('register_donor') }}">Register Now →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>Find a Donor</h3>
+                <p>
+                    Search available donors according
+                    to blood group and city.
+                </p>
+                <a href="{{ url_for('donors') }}">Search Donors →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">👤</div>
+                <h3>My Profile</h3>
+                <p>
+                    View your account details
+                    and manage your REDDROP account.
+                </p>
+                <a href="{{ url_for('my_profile') }}">View Profile →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WHY REDDROP -->
+    <section class="why-section">
+        <h2>Why Choose REDDROP?</h2>
+
+        <div class="why-container">
+            <div>
+                <h3>❤️ Easy Registration</h3>
+                <p>Simple donor registration process.</p>
+            </div>
+
+            <div>
+                <h3>🔎 Quick Search</h3>
+                <p>Find donors using blood group and city.</p>
+            </div>
+
+            <div>
+                <h3>🤝 Helping People</h3>
+                <p>Connect donors with people who need blood.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>🩸 REDDROP</h2>
+        <p>Donate Blood. Save Lives. Make a Difference.</p>
+        <p>© 2026 REDDROP | Blood Donation Management System</p>
+    </footer>
+
+</body>
+</html>

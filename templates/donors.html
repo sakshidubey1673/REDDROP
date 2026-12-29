@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Donors - REDDROP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">🩸 REDDROP</div>
+
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('register_donor') }}">Become a Donor</a>
+            <a href="{{ url_for('my_profile') }}">My Profile</a>
+        </nav>
+    </header>
+
+    <!-- PAGE HEADING -->
+    <section class="page-banner">
+        <h1>Find Blood Donors</h1>
+        <p>Find the right blood donor and help save a life.</p>
+    </section>
+
+    <!-- SEARCH SECTION -->
+    <section class="donor-search">
+
+        <h2>Search Donors</h2>
+
+        <form action="{{ url_for('donors') }}" method="GET" class="search-form">
+
+            <div class="search-field">
+                <label>Blood Group</label>
+
+                <select name="blood_group">
+                    <option value="">All Blood Groups</option>
+
+                    {% for group in ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'] %}
+                        <option value="{{ group }}"
+                        {% if selected_blood_group == group %}selected{% endif %}>
+                            {{ group }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="search-field">
+                <label>City</label>
+
+                <input
+                    type="text"
+                    name="city"
+                    placeholder="Enter city name"
+                    value="{{ selected_city }}"
+                >
+            </div>
+
+            <button type="submit" class="search-btn">
+                Search Donors
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- AVAILABLE DONORS -->
+    <section class="donor-results">
+
+        <h2>Available Donors</h2>
+
+        <p class="results-subtitle">
+            Donors matching your search
+        </p>
+
+        <div class="donor-container">
+
+            {% for donor in donors %}
+
+            <div class="donor-card">
+
+                <div class="donor-icon">🩸</div>
+
+                <h3>{{ donor['name'] }}</h3>
+
+                <div class="blood-badge">
+                    {{ donor['blood_group'] }}
+                </div>
+
+                <p>
+                    <strong>Age:</strong> {{ donor['age'] }}
+                </p>
+
+                <p>
+                    <strong>Gender:</strong> {{ donor['gender'] }}
+                </p>
+
+                <p>
+                    <strong>City:</strong> {{ donor['city'] }}
+                </p>
+
+                <a href="{{ url_for('donor_detail', donor_id=donor['id']) }}"
+                   class="details-btn">
+                    View Details →
+                </a>
+
+            </div>
+
+            {% else %}
+
+            <div class="no-donors">
+                <h3>😔 No Donors Found</h3>
+                <p>Try another blood group or city.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>🩸 REDDROP</h2>
+        <p>Donate Blood. Save Lives.</p>
+        <p>© 2026 REDDROP | Blood Donation Management System</p>
+    </footer>
+
+</body>
+</html>

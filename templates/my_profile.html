@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - REDDROP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">🩸 REDDROP</h2>
+        <nav>
+            <a href="/">Home</a>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('donors') }}">Find Donors</a>
+            <a href="{{ url_for('my_profile') }}">My Profile</a>
+        </nav>
+    </nav>
+</header>
+
+<section class="page-banner">
+    <h1>My Profile</h1>
+    <p>Manage your REDDROP account information</p>
+</section>
+
+<section class="profile-section">
+    <div class="profile-card">
+        <div class="profile-icon">👤</div>
+        <h2>{{ user['name'] }}</h2>
+        <p class="profile-subtitle">REDDROP Member</p>
+
+        <div class="profile-information">
+            <div class="information-row">
+                <strong>Member ID</strong>
+                <span>{{ user['id'] }}</span>
+            </div>
+
+            <div class="information-row">
+                <strong>Full Name</strong>
+                <span>{{ user['name'] }}</span>
+            </div>
+
+            <div class="information-row">
+                <strong>Email Address</strong>
+                <span>{{ user['email'] }}</span>
+            </div>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+            Back to Dashboard
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 REDDROP | Every Drop Counts ❤️</p>
+</footer>
+
+</body>
+</html>

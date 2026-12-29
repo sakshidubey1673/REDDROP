@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - REDDROP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">🩸 REDDROP</h2>
+        <nav>
+            <a href="/">Home</a>
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('my_profile') }}">My Profile</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('signup') }}">Sign Up</a>
+            {% endif %}
+        </nav>
+    </nav>
+</header>
+
+<section class="page-banner">
+    <h1>About REDDROP</h1>
+    <p>Connecting blood donors with people in need.</p>
+</section>
+
+<section class="about-section">
+    <div class="about-content">
+        <h2>Who We Are</h2>
+        <p>
+            REDDROP is a blood donation management web application
+            designed to connect blood donors with people who need
+            blood. Our platform makes it easier to register as a
+            donor and search for available donors by blood group
+            and city.
+        </p>
+
+        <h2>Our Mission</h2>
+        <p>
+            Our mission is to make blood donation information
+            accessible and encourage people to donate blood.
+            We aim to help users find potential donors quickly
+            through a simple and user-friendly platform.
+        </p>
+
+        <h2>Why Blood Donation Matters</h2>
+        <p>
+            Blood donation plays an important role in saving lives.
+            Donated blood can help patients during surgeries,
+            accidents and other medical emergencies.
+        </p>
+
+        <h2>Our Services</h2>
+        <ul>
+            <li>User Registration and Login</li>
+            <li>Blood Donor Registration</li>
+            <li>Search Donors by Blood Group</li>
+            <li>Search Donors by City</li>
+            <li>View Donor Details</li>
+            <li>User Profile Management</li>
+        </ul>
+
+        <h2>Our Message</h2>
+        <p class="about-message">
+            "Donate Blood, Save Lives. Every Drop Counts!"
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 REDDROP | Every Drop Counts ❤️</p>
+</footer>
+
+</body>
+</html>
